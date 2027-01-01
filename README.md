@@ -44,6 +44,15 @@ Server = https://github.com/KIDult2226/dux-kidult226-pacman/releases/latest/down
 
 未来境内镜像只替换/补充对应 architectures 的镜像列表，不改变源节名，也不需要用户第二次改 `pacman.conf`。镜像必须原样复制签名、索引和包文件，禁止在镜像侧重跑 `repo-add`。
 
+## 签名公钥
+
+- 主密钥指纹：`9EF89E1A74CF61579F5C2D1A8A1D43BE97D62A27`
+- UID：`KIDult226 <kidult226@gmail.com>`（Ed25519，至 2036-12-29 UTC）
+- 公钥文件：[`keys/dux-kidult226-pacman.asc`](keys/dux-kidult226-pacman.asc)
+- 独立核对说明：[主仓库签名方案](https://github.com/KIDult2226/Y900-13-TB522FU-Linux-Mainline/blob/main/docs/pacman/SIGNING.md)
+
+GitHub Actions 仅配置签名子密钥（Secret `DUX_PACMAN_SIGNING_KEY` / `DUX_PACMAN_SIGNING_PASSPHRASE`）；主私钥、恢复备份、撤销证书和口令保存在维护者 NAS 离线目录。`.github/workflows/sign-release.yml` 可对已有候选 Release 资产签名并上传 `.sig` 与 `signature-manifest.json`。
+
 ## 构建与发布约束
 
 - 编译只在 GitHub-hosted 原生 runner 上进行，由各上游源码仓库维护配方与构建；Y900 平板永不编译。
