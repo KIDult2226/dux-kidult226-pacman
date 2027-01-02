@@ -21,7 +21,7 @@ KIDult226 Dux 通用 Arch Linux 软件包源，同时承载 **aarch64（arm64）
 
 基线冻结详情与整体双仓库设计见 [Y900 移植主仓库](https://github.com/KIDult2226/Y900-13-TB522FU-Linux-Mainline)。
 
-## 目标 pacman 配置（尚未启用）
+## 目标 pacman 配置（已启用）
 
 同一个 GitHub Release 分别发布 `dux-aarch64.db` 与 `dux-x86_64.db`，两个数据库独立签名；客户端只启用与自身架构对应的源节。不要同时启用两个架构源节，也不要把 arm64 包加入 x86_64 数据库。
 
@@ -39,7 +39,7 @@ SigLevel = PackageRequired DatabaseRequired TrustedOnly
 Include = /etc/pacman.d/dux-x86_64.mirrors
 ```
 
-镜像列表文件的目标内容（占位，待迁移包发布后启用）：
+镜像列表文件内容：
 
 ```ini
 # /etc/pacman.d/dux-aarch64.mirrors 或 /etc/pacman.d/dux-x86_64.mirrors
