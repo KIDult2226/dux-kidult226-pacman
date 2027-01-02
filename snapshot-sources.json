@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "repository": "KIDult2226/desktop-env-forks",
+      "tag": "desktop-2027.01.02.1",
+      "packages": [
+        "dux-files-touch",
+        "dux-plugin-virtualkeyboard",
+        "dux-plugin-zones",
+        "dux-qt-runtime-git",
+        "dux-shell-touch",
+        "niri-dux-touch",
+        "quickshell-git"
+      ],
+      "arches": ["aarch64", "x86_64"]
+    },
+    {
+      "repository": "KIDult2226/dux-gallery",
+      "tag": "dux-wayland-v0.1.3",
+      "packages": ["dux-gallery"],
+      "arches": ["aarch64", "x86_64"]
+    }
+  ]
+}
