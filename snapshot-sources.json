@@ -13,13 +13,32 @@
         "niri-dux-touch",
         "quickshell-git"
       ],
-      "arches": ["aarch64", "x86_64"]
+      "arches": [
+        "aarch64",
+        "x86_64"
+      ]
     },
     {
       "repository": "KIDult2226/dux-gallery",
       "tag": "dux-wayland-v0.1.3",
-      "packages": ["dux-gallery"],
-      "arches": ["aarch64", "x86_64"]
+      "packages": [
+        "dux-gallery"
+      ],
+      "arches": [
+        "aarch64",
+        "x86_64"
+      ]
+    },
+    {
+      "repository": "KIDult2226/kitty",
+      "tag": "y900-20270102.1",
+      "packages": [
+        "kitty"
+      ],
+      "arches": [
+        "aarch64",
+        "x86_64"
+      ]
     }
   ]
 }
