@@ -631,7 +631,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
         return 0 if state["ready_for_apply"] else 2
     emit(f"计划摘要: {plan['plan_digest']}", f"Plan digest: {plan['plan_digest']}")
     emit(f"计划文件: {saved}", f"Plan file: {saved}")
-    emit(f"平台 / Platform: {state['platform']['device']} ({state['platform']['arch']})", f"Platform: {state['platform']['device']} ({state['platform']['arch']})")
+    emit(f"平台: {state['platform']['device']} ({state['platform']['arch']})", f"Platform: {state['platform']['device']} ({state['platform']['arch']})")
     emit(f"目标仓库: {', '.join(state['targets'])}", f"Target repositories: {', '.join(state['targets'])}")
     if state["actions"]:
         emit(f"将执行的变更: {len(state['actions'])}", f"Planned changes: {len(state['actions'])}")
@@ -777,7 +777,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
         return 0 if result["ok"] else 1
-    emit(f"平台 / Platform: {state['platform']['device']} ({state['platform']['arch']})", f"Platform: {state['platform']['device']} ({state['platform']['arch']})")
+    emit(f"平台: {state['platform']['device']} ({state['platform']['arch']})", f"Platform: {state['platform']['device']} ({state['platform']['arch']})")
     for repo in state["targets"]:
         emit(f"仓库 {repo}: 配置{'正常' if not state['actions'] else '待切换'}, 索引 {db_status[repo]}", f"Repo {repo}: config {'ok' if not state['actions'] else 'pending'}, sync DB {db_status[repo]}")
     for key_id, info in state["keys"].items():
