@@ -3,7 +3,7 @@
   "sources": [
     {
       "repository": "KIDult2226/desktop-env-forks",
-      "tag": "desktop-2027.01.02.1",
+      "tag": "desktop-2027.01.02.2",
       "packages": [
         "dux-files-touch",
         "dux-plugin-virtualkeyboard",
