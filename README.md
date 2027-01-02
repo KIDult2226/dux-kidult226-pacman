@@ -2,7 +2,9 @@
 
 KIDult226 Dux 通用 Arch Linux 软件包源，同时承载 **aarch64（arm64）** 与 **x86_64** 两个架构。
 
-> **初始化状态：** 本仓库已完成命名、目录和包清单骨架整理；尚未发布正式软件源。当前有一个 **已签名的预发布验证候选** [`candidate-2027.01.01.4`](https://github.com/KIDult2226/dux-kidult226-pacman/releases/tag/candidate-2027.01.01.4)（aarch64 + x86_64 各 7 个桌面包及对应索引，附 `.sig` 与 `signature-manifest.json`），仅用于验证，不是正式软件源，`/releases/latest` 不会指向它。迁移工具上线前，请继续使用现有软件源，不要在现有系统启用本仓库。正式上线时将在主仓库发布迁移指南和公钥核对方式。
+> **正式软件源已启动：** 首个正式快照 [`dux-snapshot-2027.01.02`](https://github.com/KIDult2226/dux-kidult226-pacman/releases/tag/dux-snapshot-2027.01.02) 已发布为 `latest`，包含 aarch64 + x86_64 各 8 个桌面包（7 个 desktop-env-forks 桌面栈包 + Dux Gallery 0.1.3），分别使用 `dux-aarch64.db` 与 `dux-x86_64.db`；全部包、索引、`SHA256SUMS` 与 `snapshot-manifest.json` 均由仓库现有签名子密钥签名。旧的 `candidate-2027.01.01.4` 仅为历史验证，不进入 `latest`。迁移工具尚未随正式批次发布；手动启用前请核对下方公钥指纹，不要关闭签名校验。
+>
+> 后续快照由 `.github/workflows/publish-snapshot.yml` 依据固定 `snapshot-sources.json` 构建并签名：`gh workflow run publish-snapshot.yml -R KIDult2226/dux-kidult226-pacman -f release_tag=<tag>`。
 
 ## 范围
 
