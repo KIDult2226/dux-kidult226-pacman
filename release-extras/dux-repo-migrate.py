@@ -89,7 +89,7 @@ def bi(zh: str, en: str) -> str:
         return zh
     if LANG == "en":
         return en
-    return f"{zh} / {en}"
+    return zh if zh == en else f"{zh} / {en}"
 
 
 def emit(zh: str, en: str) -> None:
@@ -629,20 +629,20 @@ def cmd_plan(args: argparse.Namespace) -> int:
     if args.json:
         print(json.dumps(plan, ensure_ascii=False, indent=2, sort_keys=True))
         return 0 if state["ready_for_apply"] else 2
-    emit(f"计划摘要 / Plan digest: {plan['plan_digest']}", f"Plan digest: {plan['plan_digest']}")
-    emit(f"计划文件 / Plan file: {saved}", f"Plan file: {saved}")
+    emit(f"计划摘要: {plan['plan_digest']}", f"Plan digest: {plan['plan_digest']}")
+    emit(f"计划文件: {saved}", f"Plan file: {saved}")
     emit(f"平台 / Platform: {state['platform']['device']} ({state['platform']['arch']})", f"Platform: {state['platform']['device']} ({state['platform']['arch']})")
-    emit(f"目标仓库 / Target repositories: {', '.join(state['targets'])}", f"Target repositories: {', '.join(state['targets'])}")
+    emit(f"目标仓库: {', '.join(state['targets'])}", f"Target repositories: {', '.join(state['targets'])}")
     if state["actions"]:
-        emit(f"将执行的变更 / Planned changes: {len(state['actions'])}", f"Planned changes: {len(state['actions'])}")
+        emit(f"将执行的变更: {len(state['actions'])}", f"Planned changes: {len(state['actions'])}")
         for action in state["actions"]:
             emit(f"  - {action['kind']} {action['path']}", f"  - {action['kind']} {action['path']}")
     else:
         emit("已经是目标配置，无需修改。", "Already in the target configuration; no changes needed.")
     for warning in state["config"]["warnings"]:
-        emit(f"提示 / Notice: {warning}", f"Notice: {warning}")
+        emit(f"提示: {warning}", f"Notice: {warning}")
     for item in state["keys"].values():
-        emit(f"密钥 / Key {item['key']}: {item['status']} ({item['primary']})", f"Key {item['key']}: {item['status']} ({item['primary']})")
+        emit(f"密钥 {item['key']}: {item['status']} ({item['primary']})", f"Key {item['key']}: {item['status']} ({item['primary']})")
     if state["missing_keys"]:
         emit(
             "所需密钥尚未受信。请按 MIGRATION.md 核对完整指纹并用 pacman-key 建立信任，然后重新运行 plan。",
@@ -650,7 +650,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
         )
         return 2
     emit(
-        "下一步 / Next: sudo python3 dux-repo-migrate.py apply --plan " + plan["plan_digest"],
+        "下一步: sudo python3 dux-repo-migrate.py apply --plan " + plan["plan_digest"],
         "Next: sudo python3 dux-repo-migrate.py apply --plan " + plan["plan_digest"],
     )
     if not state["actions"]:
@@ -741,7 +741,7 @@ def cmd_apply(args: argparse.Namespace) -> int:
             except Exception:
                 pass
         raise
-    emit(f"已切换软件源。恢复编号 / Backup ID: {backup_id}", f"Source switch applied. Backup ID: {backup_id}")
+    emit(f"已切换软件源。恢复编号: {backup_id}", f"Source switch applied. Backup ID: {backup_id}")
     emit("已安装的软件包未变更。请运行 verify，再单独检查并执行 pacman -Syu。", "Installed packages were not changed. Run verify, then review and run pacman -Syu separately.")
     return 0
 
@@ -779,14 +779,14 @@ def cmd_verify(args: argparse.Namespace) -> int:
         return 0 if result["ok"] else 1
     emit(f"平台 / Platform: {state['platform']['device']} ({state['platform']['arch']})", f"Platform: {state['platform']['device']} ({state['platform']['arch']})")
     for repo in state["targets"]:
-        emit(f"仓库 / Repo {repo}: 配置{'正常' if not state['actions'] else '待切换'}, 索引 {db_status[repo]}", f"Repo {repo}: config {'ok' if not state['actions'] else 'pending'}, sync DB {db_status[repo]}")
+        emit(f"仓库 {repo}: 配置{'正常' if not state['actions'] else '待切换'}, 索引 {db_status[repo]}", f"Repo {repo}: config {'ok' if not state['actions'] else 'pending'}, sync DB {db_status[repo]}")
     for key_id, info in state["keys"].items():
-        emit(f"密钥 / Key {key_id}: {info['status']}", f"Key {key_id}: {info['status']}")
+        emit(f"密钥 {key_id}: {info['status']}", f"Key {key_id}: {info['status']}")
     if result["ok"]:
         emit("验证通过。", "Verification passed.")
         return 0
     for problem in problems:
-        emit(f"问题 / Problem [{problem['code']}]: {problem['zh']}", f"问题 / Problem [{problem['code']}]: {problem['en']}")
+        emit(f"问题 [{problem['code']}]: {problem['zh']}", f"Problem [{problem['code']}]: {problem['en']}")
     return 1
 
 
