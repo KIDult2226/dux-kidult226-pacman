@@ -281,6 +281,7 @@ def main() -> int:
     parser.add_argument("--output", required=True, help="output directory (must not exist or be empty)")
     parser.add_argument("--repository", default="", help="target GitHub repository (owner/name)")
     parser.add_argument("--notes", help="optional release-notes output path")
+    parser.add_argument("--extras-dir", help="optional directory of flat auxiliary release assets (migration tool, bilingual guide, public keys)")
     args = parser.parse_args()
 
     manifest = load_json(Path(args.sources))
@@ -375,6 +376,24 @@ def main() -> int:
             key: build_database(key, sorted(files, key=lambda item: item.name), dist, work)
             for key, files in sorted(groups.items())
         }
+        auxiliary_files = []
+        if args.extras_dir:
+            extras = Path(args.extras_dir)
+            if not extras.is_dir():
+                raise SnapshotError(f"extras directory does not exist: {extras}")
+            for extra in sorted(extras.iterdir()):
+                if extra.is_symlink() or not extra.is_file():
+                    raise SnapshotError(f"extras must be flat regular files: {extra.name}")
+                if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]*", extra.name):
+                    raise SnapshotError(f"unsafe extras filename: {extra.name}")
+                if (dist / extra.name).exists() or extra.name in {"SHA256SUMS", "snapshot-manifest.json"}:
+                    raise SnapshotError(f"extras filename collides with snapshot payload: {extra.name}")
+                shutil.copy2(extra, dist / extra.name)
+                auxiliary_files.append({
+                    "name": extra.name,
+                    "size": extra.stat().st_size,
+                    "sha256": sha256_file(extra),
+                })
         snapshot = {
             "schema_version": 1,
             "kind": "pacman-snapshot",
@@ -382,6 +401,7 @@ def main() -> int:
             "sources": all_sources,
             "packages": sorted(packages_by_key.values(), key=lambda item: (item["name"], item["arch"])),
             "repositories": repository_entries,
+            "auxiliary_files": auxiliary_files,
         }
         manifest_path = dist / "snapshot-manifest.json"
         manifest_path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")

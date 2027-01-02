@@ -2,9 +2,11 @@
 
 KIDult226 Dux 通用 Arch Linux 软件包源，同时承载 **aarch64（arm64）** 与 **x86_64** 两个架构。
 
-> **正式软件源已启动：** 首个正式快照 [`dux-snapshot-2027.01.02`](https://github.com/KIDult2226/dux-kidult226-pacman/releases/tag/dux-snapshot-2027.01.02) 已发布为 `latest`，包含 aarch64 + x86_64 各 8 个桌面包（7 个 desktop-env-forks 桌面栈包 + Dux Gallery 0.1.3），分别使用 `dux-aarch64.db` 与 `dux-x86_64.db`；全部包、索引、`SHA256SUMS` 与 `snapshot-manifest.json` 均由仓库现有签名子密钥签名。旧的 `candidate-2027.01.01.4` 仅为历史验证，不进入 `latest`。迁移工具尚未随正式批次发布；手动启用前请核对下方公钥指纹，不要关闭签名校验。
+> **正式软件源已启动 / Official repository is live:** 首个正式快照 [`dux-snapshot-2027.01.02`](https://github.com/KIDult2226/dux-kidult226-pacman/releases/tag/dux-snapshot-2027.01.02) 已发布为 `latest`，包含 aarch64 + x86_64 各 8 个桌面包（7 个 desktop-env-forks 桌面栈包 + Dux Gallery 0.1.3），分别使用 `dux-aarch64.db` 与 `dux-x86_64.db`；全部包、索引、`SHA256SUMS` 与 `snapshot-manifest.json` 均由仓库现有签名子密钥签名。最新快照（`dux-snapshot-2027.01.03` 起）随附已签名的 `dux-repo-migrate.py`、双语指南 `MIGRATION.md`、`dux-kidult226-pacman.asc` 与 `y900-pacman.asc`。旧的 `candidate-2027.01.01.4` 仅为历史验证，不进入 `latest`。
 >
-> 后续快照由 `.github/workflows/publish-snapshot.yml` 依据固定 `snapshot-sources.json` 构建并签名：`gh workflow run publish-snapshot.yml -R KIDult2226/dux-kidult226-pacman -f release_tag=<tag>`。
+> **从已安装系统迁移 / Migrating an installed system:** 阅读 [中英双语迁移指南 MIGRATION.md](MIGRATION.md)（includes complete English section）。先核对下方公钥指纹并用 `pacman-key --lsign-key` 建立信任，再运行 `python3 dux-repo-migrate.py plan`；不要关闭签名校验或加入 `TrustAll`。
+>
+> 后续快照由 `.github/workflows/publish-snapshot.yml` 依据固定 `snapshot-sources.json` 和 `release-extras/` 构建并签名：`gh workflow run publish-snapshot.yml -R KIDult2226/dux-kidult226-pacman -f release_tag=<tag>`。
 
 ## 范围
 

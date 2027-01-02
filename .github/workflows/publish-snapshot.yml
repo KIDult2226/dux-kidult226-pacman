@@ -73,6 +73,7 @@ jobs:
             --kind dux \
             --output dist \
             --repository "$GITHUB_REPOSITORY" \
+            --extras-dir release-extras \
             --notes release-notes.md
           (cd dist && sha256sum -c SHA256SUMS)
 
